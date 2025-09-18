@@ -1,0 +1,111 @@
+Đây là 2 bản bạn cần:
+
+---
+
+### 1. **index.html** (giữ nguyên như trước)
+Mình đã tạo sẵn rồi, file này bạn có thể dùng trực tiếp nếu chỉ muốn deploy static.
+
+---
+
+### 2. **Next.js (app router)**
+Bạn tạo project Next.js trên Vercel, rồi thay nội dung `app/page.js` như sau:
+
+```jsx
+export default function Home() {
+  return (
+    <html lang="vi">
+      <head>
+        <title>Gopet Tòn Ten - Game nông trại vui vẻ</title>
+        <meta name="description" content="Game cày chay lên top, chỉ cần siêng là có tất cả. GoPet Tòn Ten - Sự kiện đua top thường xuyên." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet" />
+      </head>
+      <body>
+        <header className="sticky top-0 z-30 backdrop-blur border-b border-blue-200/20 bg-[#0b1020]/50">
+          <div className="max-w-5xl mx-auto flex justify-between items-center p-4">
+            <a href="#top" className="flex items-center gap-2 font-extrabold">
+              <span className="w-9 h-9 flex items-center justify-center rounded-xl bg-gradient-to-br from-blue-400 to-cyan-300 text-[#0b1020] shadow-lg">GP</span>
+              <span>Gopet Tòn Ten</span>
+            </a>
+            <nav className="flex gap-4 text-sm font-semibold text-blue-200/80">
+              <a href="#gioi-thieu">Giới thiệu</a>
+              <a href="#giftcode">Giftcode</a>
+              <a href="#su-kien">Sự kiện</a>
+              <a href="#download">Download</a>
+            </nav>
+          </div>
+        </header>
+
+        <main id="top" className="max-w-5xl mx-auto px-4">
+          {/* Hero */}
+          <section className="py-16 text-center">
+            <span className="px-3 py-1 rounded-full border border-blue-200/25 bg-blue-200/10 text-blue-300 text-xs font-bold uppercase tracking-wide">Sự kiện đua top diễn ra thường xuyên</span>
+            <h1 className="mt-4 text-4xl md:text-5xl font-extrabold">Game cày chay lên top, chỉ cần siêng là có tất cả.</h1>
+            <p className="mt-4 text-blue-200/80 max-w-2xl mx-auto">GoPet là một trò chơi di động thuộc thể loại nuôi thú ảo và chiến đấu, được phát triển bởi Mecorp và được nhiều người yêu thích trong giai đoạn đầu những năm 2010.</p>
+            <div className="flex flex-wrap gap-3 justify-center mt-6">
+              <a className="px-4 py-3 rounded-xl border border-blue-200/30 bg-blue-200/10 font-bold shadow-lg" href="#download">Tải game ngay</a>
+              <a className="px-4 py-3 rounded-xl border border-blue-200/30 bg-blue-200/10 font-bold shadow-lg" href="https://www.facebook.com/gopettonten" target="_blank">Facebook</a>
+              <a className="px-4 py-3 rounded-xl border border-blue-200/30 bg-blue-200/10 font-bold shadow-lg" href="https://zalo.me/g/xeefah525" target="_blank">Zalo</a>
+            </div>
+          </section>
+
+          {/* Giới thiệu */}
+          <section id="gioi-thieu" className="py-12">
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="md:col-span-2 p-6 rounded-2xl border border-blue-200/20 bg-white/5">
+                <h2 className="text-xl font-bold mb-3">Giới thiệu</h2>
+                <p>GoPet từng là sân chơi quen thuộc cho các game thủ Java và Android, nơi bạn hóa thân thành huấn luyện viên, nuôi dưỡng, huấn luyện và chiến đấu cùng các thú cưng ảo. Gameplay sống động với hệ thống cường hóa, tiến hóa, map rộng, nhiệm vụ đa dạng và cùng bạn bè khám phá thế giới kỳ diệu của GoPet Tèn Tèn.</p>
+                <p className="mt-2 italic">Những ai từng chơi đúng là “một bầu trời tuổi thơ” khó phai.</p>
+              </div>
+              <div className="p-6 rounded-2xl border border-blue-200/20 bg-white/5">
+                <h2 className="text-xl font-bold mb-3">Liên hệ nhanh</h2>
+                <div className="flex flex-wrap gap-3">
+                  <a className="px-3 py-2 rounded-full border border-blue-200/25 bg-blue-200/10 font-bold" href="https://www.facebook.com/gopettonten">📘 Facebook</a>
+                  <a className="px-3 py-2 rounded-full border border-blue-200/25 bg-blue-200/10 font-bold" href="https://zalo.me/g/xeefah525">💬 Zalo</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Giftcode */}
+          <section id="giftcode" className="py-12">
+            <div className="p-6 rounded-2xl border border-blue-200/20 bg-white/5">
+              <h2 className="text-xl font-bold mb-3">Giftcode</h2>
+              <p>Nhập mã quà tặng để nhận vật phẩm hấp dẫn. (Có thể thêm form xử lý sau.)</p>
+            </div>
+          </section>
+
+          {/* Sự kiện */}
+          <section id="su-kien" className="py-12">
+            <div className="p-6 rounded-2xl border border-blue-200/20 bg-white/5">
+              <h2 className="text-xl font-bold mb-3">Sự kiện</h2>
+              <p>Sự kiện đua top được tổ chức thường xuyên. Theo dõi Facebook/Zalo để cập nhật lịch đua và phần thưởng.</p>
+            </div>
+          </section>
+
+          {/* Download */}
+          <section id="download" className="py-12">
+            <div className="p-6 rounded-2xl border border-blue-200/20 bg-white/5">
+              <h2 className="text-xl font-bold mb-3">Download</h2>
+              <p>Chọn bản phù hợp để tải về và chơi trên máy Java/giả lập:</p>
+              <div className="flex flex-wrap gap-3 mt-3">
+                <a className="px-4 py-3 rounded-xl border border-blue-200/30 bg-blue-200/10 font-bold" href="/TonTen.jar">☕ Java thường <small>(TonTen.jar)</small></a>
+                <a className="px-4 py-3 rounded-xl border border-blue-200/30 bg-blue-200/10 font-bold" href="/Gopet_xld_Ton_ten.jar">☕⚡ Java mod speed <small>(Gopet_xld_Ton_ten.jar)</small></a>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer className="border-t border-blue-200/20 py-6 text-center text-blue-200/80">
+          © 2025 Gopet Tòn Ten. All rights reserved.
+        </footer>
+      </body>
+    </html>
+  );
+}
+```
+
+---
+
+👉 Bây giờ bạn muốn mình nén 2 file (index.html và Next.js page.js) thành 1 **zip** để tải về luôn, hay bạn chỉ cần copy code dán vào dự án Vercel?
